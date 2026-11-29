@@ -1,0 +1,21 @@
+{
+  "name": "mini-cdn",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "origin": "nodemon origin/index.js",
+    "cdn": "nodemon cdn/index.js"
+  },
+  "keywords": [],
+  "author": "Akshit soni",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

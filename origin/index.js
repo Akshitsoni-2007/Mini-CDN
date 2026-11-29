@@ -1,0 +1,36 @@
+import express from "express";
+
+const app = express();
+app.use(express.json());
+
+app.get("/file", (req, res) => {
+    try {
+        res.send("this content is from origin server");
+    } catch (err) {
+        console.error(err);
+    }
+})
+
+app.get("/info", (req, res) => {
+    try {
+        res.json({
+            server: "origin",
+            status: "running",
+            message: "origin server is healthy"
+        })
+    } catch (err) {
+        console.error(err);
+    }
+})
+
+const startServer = () => {
+    try {
+        app.listen(4000, () => {
+            console.log(`server is running on port 4000`)
+        })
+    } catch (err) {
+        console.error("failed to start server", err);
+    }
+}
+
+startServer();
