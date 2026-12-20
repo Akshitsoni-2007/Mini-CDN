@@ -16,7 +16,9 @@ The goal is to understand caching, resource delivery, cache expiration, and back
 - **Cache hit & miss handling** — Serves cached resources when available and fetches them from the origin server on a cache miss.
 - **Cache expiration (TTL)** — Cached entries expire after a configured time period.
 - **Origin server simulation** — Separate origin server for serving original resources.
-- **Modular architecture** — Separates CDN cache logic, route handling, and server setup.
+- **Binary resource delivery** — Preserves raw resource bytes and Content-Type headers.
+- **Cache invalidation** — Clear individual resources or the entire cache.
+- **Modular architecture** — Separates routing, HTTP controllers, services, cache operations, and configuration.
 
 ## Tech Stack
 
@@ -29,14 +31,35 @@ The goal is to understand caching, resource delivery, cache expiration, and back
 ```text
 Mini-cdn/
 ├── cdn/
-│   ├── cache.js
-│   ├── index.js
-│   └── routeHandler.js
+│   ├── cache/
+│   │   ├── cache.store.js
+│   │   └── cache.service.js
+│   ├── config/
+│   │   └── config.js
+│   ├── controllers/
+│   │   ├── resource.controller.js
+│   │   ├── cache.controller.js
+│   │   └── health.controller.js
+│   ├── routes/
+│   │   ├── resource.routes.js
+│   │   ├── cache.routes.js
+│   │   └── health.routes.js
+│   ├── services/
+│   │   ├── origin.service.js
+│   │   └── resource.service.js
+│   └── index.js
 ├── origin/
+│   ├── public/
 │   └── index.js
 ├── package.json
 └── README.md
 ```
+
+- **Routes:** Map endpoints to controllers.
+- **Controllers:** Handle HTTP requests and responses.
+- **Services:** Coordinate resource delivery and origin fetching.
+- **Cache:** Own in-memory storage, TTL, and invalidation.
+- **Config:** Centralizes CDN port, origin URL, and cache TTL.
 
 ## Architecture
 
@@ -51,7 +74,7 @@ The project consists of two main components:
 2. The CDN checks whether the requested resource exists in its cache.
 3. **Cache Hit:** If the resource is cached and hasn't expired, the CDN serves it directly.
 4. **Cache Miss:** The CDN requests the resource from the origin server.
-5. The CDN stores the retrieved resource in its cache.
+5. The CDN stores the retrieved resource in its cache only if the origin returns HTTP 200.
 6. The resource is served to the client.
 
 ## Getting Started
@@ -87,6 +110,16 @@ npm run cdn
 
 Send a request to the CDN endpoint using your browser, Postman, or curl to test resource delivery and caching.
 
+| Method | CDN endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/` | Health check |
+| GET | `/status` | Server status |
+| GET | `/fetch/:resource` | Retrieve a resource through the CDN |
+| DELETE | `/cache/:resource` | Invalidate a cached resource |
+| DELETE | `/cache` | Clear all cache entries |
+
+The DELETE endpoints are intended for local development only; protect them before exposing the server publicly.
+
 ## Learning Goals
 
 - Understand the fundamentals of CDN architecture.
@@ -104,7 +137,7 @@ Send a request to the CDN endpoint using your browser, Postman, or curl to test 
 - [x] Implement in-memory caching
 - [x] Implement cache hit and miss handling
 - [x] Implement cache expiration (TTL)
-- [ ] Implement cache invalidation
+- [x] Implement cache invalidation
 - [ ] Add cache statistics
 - [ ] Implement cache size limits
 - [ ] Explore cache eviction policies (e.g., LRU)
