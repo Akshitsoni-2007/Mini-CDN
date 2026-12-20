@@ -1,5 +1,5 @@
 import express from "express";
-import { fetchFile, status, healthCheck } from "./routeHandler.js";
+import { fetchFile, status, healthCheck, invalidateCache, clearCache } from "./routeHandler.js";
 
 const app = express()
 app.use(express.json());
@@ -7,6 +7,8 @@ app.use(express.json());
 app.get("/", healthCheck)
 app.get("/status", status)
 app.get("/fetch/:resource", fetchFile)
+app.delete("/cache/:resource", invalidateCache)
+app.delete("/cache", clearCache)
 
 const startServer = () => {
     try {
