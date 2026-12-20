@@ -138,10 +138,15 @@ The DELETE endpoints are intended for local development only; protect them befor
 - [x] Implement cache hit and miss handling
 - [x] Implement cache expiration (TTL)
 - [x] Implement cache invalidation
-- [ ] Add cache statistics
-- [ ] Implement cache size limits
-- [ ] Explore cache eviction policies (e.g., LRU)
+- [ ] Implement cache size limits and FIFO eviction
+- [ ] Implement LRU eviction
+- [ ] Implement origin access protection
+- [ ] Add cache statistics and analytics
+- [ ] Implement request coalescing
+- [ ] Implement rate limiting
 - [ ] Add performance benchmarking
+- [ ] Implement multiple edge servers
+- [ ] Implement load balancing
 
 ## Note
 
