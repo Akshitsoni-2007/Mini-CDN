@@ -1,4 +1,12 @@
 import { invalidateResource, clearAllCache } from "../cache/cache.service.js";
+import { getStats, resetStats } from "../analytics/stats.service.js";
+
+export const getCacheStats = (req, res) => res.status(200).json(getStats());
+
+export const resetCacheStats = (req, res) => {
+    resetStats();
+    return res.status(200).json({ message: "Cache statistics reset successfully" });
+};
 
 export const invalidateCache = (req, res) => {
     const resource = req.params.resource;

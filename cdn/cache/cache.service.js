@@ -1,5 +1,6 @@
 import { cache } from "./cache.store.js";
 import { CACHE_TTL, MAX_CACHE_ENTRIES } from "../config/config.js";
+import { incrementStat } from "../analytics/stats.service.js";
 
 export const getCachedResource = (resource) => {
     const entry = cache.get(resource);
@@ -9,6 +10,7 @@ export const getCachedResource = (resource) => {
     if (Date.now() >= entry.expiresAt) {
         console.log("Cache Expired:", resource);
         cache.delete(resource);
+        incrementStat("expirations");
         return null;
     }
 
@@ -26,6 +28,7 @@ export const setCache = (resource, data, contentType) => {
     for (const [key, entry] of cache) {
         if (cachedAt >= entry.expiresAt) {
             cache.delete(key);
+            incrementStat("expirations");
         }
     }
 
@@ -35,6 +38,7 @@ export const setCache = (resource, data, contentType) => {
     if (!cache.has(resource) && cache.size >= MAX_CACHE_ENTRIES) {
         const lruKey = cache.keys().next().value;
         cache.delete(lruKey);
+        incrementStat("evictions");
         console.log("Cache Evicted (LRU):", lruKey);
     }
 

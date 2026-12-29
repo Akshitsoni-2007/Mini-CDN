@@ -19,6 +19,7 @@ The goal is to understand caching, resource delivery, cache expiration, and back
 - **Binary resource delivery** — Preserves raw resource bytes and Content-Type headers.
 - **Cache invalidation** — Clear individual resources or the entire cache.
 - **Bounded cache and LRU eviction** — Limits the cache to 3 entries by default, removes expired entries before insertion, and evicts the least recently used resource when full. Cache hits refresh usage order without extending TTL.
+- **Origin access protection** — Requires a shared secret header for origin requests, including static resources.
 - **Modular architecture** — Separates routing, HTTP controllers, services, cache operations, and configuration.
 
 ## Tech Stack
@@ -95,6 +96,8 @@ npm install
 
 ### 3. Start the Origin Server
 
+Requires Node.js 20.6 or newer. Create a local `.env` from `.env.example` and set `ORIGIN_SECRET` to a strong random secret before starting either server. Both servers use the same local environment file. Never commit `.env`. Direct origin requests without the correct `X-CDN-Secret` header return 403. This is a local learning setup; production requires HTTPS and network-level restrictions.
+
 ```bash
 npm run origin
 ```
@@ -118,6 +121,8 @@ Send a request to the CDN endpoint using your browser, Postman, or curl to test 
 | GET | `/fetch/:resource` | Retrieve a resource through the CDN |
 | DELETE | `/cache/:resource` | Invalidate a cached resource |
 | DELETE | `/cache` | Clear all cache entries |
+| GET | `/cache/stats` | Retrieve in-memory cache statistics |
+| DELETE | `/cache/stats` | Reset statistics without clearing cached resources |
 
 The DELETE endpoints are intended for local development only; protect them before exposing the server publicly.
 
@@ -141,13 +146,14 @@ The DELETE endpoints are intended for local development only; protect them befor
 - [x] Implement cache invalidation
 - [x] Implement cache size limits and FIFO eviction
 - [x] Implement LRU eviction
-- [ ] Implement origin access protection
-- [ ] Add cache statistics and analytics
+- [x] Implement origin access protection
+- [x] Add cache statistics and analytics
 - [ ] Implement request coalescing
 - [ ] Implement rate limiting
 - [ ] Add performance benchmarking
 - [ ] Implement multiple edge servers
 - [ ] Implement load balancing
+- [ ] Implement advanced origin authentication: HMAC-SHA256 request signing, timestamp and nonce replay protection, and key IDs with secret rotation
 
 ## Note
 
