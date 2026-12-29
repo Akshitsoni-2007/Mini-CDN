@@ -18,6 +18,7 @@ The goal is to understand caching, resource delivery, cache expiration, and back
 - **Origin server simulation** — Separate origin server for serving original resources.
 - **Binary resource delivery** — Preserves raw resource bytes and Content-Type headers.
 - **Cache invalidation** — Clear individual resources or the entire cache.
+- **Bounded cache and LRU eviction** — Limits the cache to 3 entries by default, removes expired entries before insertion, and evicts the least recently used resource when full. Cache hits refresh usage order without extending TTL.
 - **Modular architecture** — Separates routing, HTTP controllers, services, cache operations, and configuration.
 
 ## Tech Stack
@@ -138,8 +139,8 @@ The DELETE endpoints are intended for local development only; protect them befor
 - [x] Implement cache hit and miss handling
 - [x] Implement cache expiration (TTL)
 - [x] Implement cache invalidation
-- [ ] Implement cache size limits and FIFO eviction
-- [ ] Implement LRU eviction
+- [x] Implement cache size limits and FIFO eviction
+- [x] Implement LRU eviction
 - [ ] Implement origin access protection
 - [ ] Add cache statistics and analytics
 - [ ] Implement request coalescing
